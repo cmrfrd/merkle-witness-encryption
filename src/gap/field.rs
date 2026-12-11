@@ -820,8 +820,8 @@ mod tests {
                 );
             }
             assert_eq!(ext.roots(&[0, 1]), vec![0], "the root 0");
-            assert!(ext.roots(&[]).is_empty());
-            assert!(ext.roots(&[5]).is_empty());
+            assert_eq!(ext.roots(&[]), Vec::<u64>::new());
+            assert_eq!(ext.roots(&[5]), Vec::<u64>::new());
         }
     }
 }

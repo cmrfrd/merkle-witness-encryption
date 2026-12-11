@@ -237,7 +237,7 @@ impl BitVec {
     }
 
     /// Iterates over the coordinates as booleans.
-    #[must_use]
+    #[must_use = "iterators are lazy and do nothing unless consumed"]
     pub fn iter(&self) -> impl ExactSizeIterator<Item = bool> + '_ {
         (0..self.len).map(|i| self.get(i))
     }
@@ -741,14 +741,14 @@ impl Matrix for SparseMatrix {
         // The parity of `u` on a column's rows, with four independent
         // accumulators.
         let parity = |rows: &[u32]| {
-            let mut chunks = rows.chunks_exact(4);
+            let (chunks, remainder) = rows.as_chunks::<4>();
             let mut p = [0u64; 4];
-            for chunk in &mut chunks {
+            for chunk in chunks {
                 for (acc, &r) in p.iter_mut().zip(chunk) {
                     *acc ^= bit(r);
                 }
             }
-            let tail = chunks.remainder().iter().fold(0, |acc, &r| acc ^ bit(r));
+            let tail = remainder.iter().fold(0, |acc, &r| acc ^ bit(r));
             (p[0] ^ p[1] ^ p[2] ^ p[3] ^ tail) & 1
         };
         // Output word `k` holds the shares of columns `64k .. 64k + 64`.

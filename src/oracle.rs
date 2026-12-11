@@ -357,8 +357,8 @@ const PARALLEL_CHUNK: u64 = 1 << 12;
 #[inline]
 fn digest_bytes(state: &[u32; 8]) -> Output {
     let mut out = [0u8; 32];
-    for (chunk, word) in out.chunks_exact_mut(4).zip(state) {
-        chunk.copy_from_slice(&word.to_be_bytes());
+    for (chunk, word) in out.as_chunks_mut::<4>().0.iter_mut().zip(state) {
+        *chunk = word.to_be_bytes();
     }
     out
 }
@@ -476,8 +476,8 @@ impl StatementHasher {
         self.u64(words.len() as u64);
         let mut buffer = [0u8; 512];
         for chunk in words.chunks(buffer.len() / 8) {
-            for (bytes, word) in buffer.chunks_exact_mut(8).zip(chunk) {
-                bytes.copy_from_slice(&word.to_le_bytes());
+            for (bytes, word) in buffer.as_chunks_mut::<8>().0.iter_mut().zip(chunk) {
+                *bytes = word.to_le_bytes();
             }
             sha2::Digest::update(&mut self.inner, &buffer[..8 * chunk.len()]);
         }

@@ -304,8 +304,10 @@ where
     let mut bytes = Zeroizing::new(vec![0u8; len.div_ceil(64) * 8]);
     rng.try_fill_bytes(&mut bytes).map_err(|_| Error::Rng)?;
     let mut words: Vec<u64> = bytes
-        .chunks_exact(8)
-        .map(|chunk| u64::from_le_bytes(chunk.try_into().expect("8-byte chunk")))
+        .as_chunks::<8>()
+        .0
+        .iter()
+        .map(|&chunk| u64::from_le_bytes(chunk))
         .collect();
     if !len.is_multiple_of(64)
         && let Some(last) = words.last_mut()

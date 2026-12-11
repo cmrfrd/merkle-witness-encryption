@@ -318,7 +318,7 @@ mod tests {
                 assert_eq!(rep, admissible.representatives()[exponents[i]]);
             }
             if r == 1 {
-                assert!(admissible.others().is_empty());
+                assert_eq!(admissible.others(), []);
             }
             let w_syn = params.w_syn();
             for x in 0..params.w_iso() {
