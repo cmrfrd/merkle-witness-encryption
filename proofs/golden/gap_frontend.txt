@@ -1,0 +1,199 @@
+circuit id inputs=1 out=0 gates=
+clause c=0 lits=0+,0+,0+
+vars 4
+form mu=0 monos=0.0,0.1,0.2,0.4,1.2
+form mu=1 monos=0.4,3.4
+form mu=2 monos=0.1,0.2
+form mu=3 monos=0.1,0.3
+assign x=0 sat=0 z=- back=-
+assign x=1 sat=1 z=1110 back=1
+end
+circuit id2 inputs=2 out=1 gates=
+clause c=0 lits=1+,1+,1+
+vars 4
+form mu=0 monos=0.0,0.1,0.2,0.4,1.2
+form mu=1 monos=0.4,3.4
+form mu=2 monos=0.1,0.2
+form mu=3 monos=0.1,0.3
+assign x=00 sat=0 z=- back=-
+assign x=01 sat=1 z=1110 back=01
+assign x=10 sat=0 z=- back=-
+assign x=11 sat=1 z=1110 back=01
+end
+circuit not inputs=1 out=1 gates=3:0:0
+clause c=0 lits=0+,1+,0+
+clause c=1 lits=0-,1-,0-
+clause c=2 lits=1+,1+,1+
+vars 12
+form mu=0 monos=0.0,0.1,0.2,0.4,1.2
+form mu=1 monos=0.4,3.4
+form mu=2 monos=0.8,5.6
+form mu=3 monos=7.8
+form mu=4 monos=0.0,0.9,0.10,0.12,9.10
+form mu=5 monos=0.12,11.12
+form mu=6 monos=0.1,0.3
+form mu=7 monos=0.1,0.5
+form mu=8 monos=0.2,0.6
+form mu=9 monos=0.1,0.7
+form mu=10 monos=0.2,0.9
+form mu=11 monos=0.2,0.10
+form mu=12 monos=0.2,0.11
+assign x=0 sat=1 z=010001001110 back=0
+assign x=1 sat=0 z=- back=-
+end
+circuit and inputs=2 out=2 gates=8:0:1
+clause c=0 lits=0+,1+,2-
+clause c=1 lits=0+,1-,2-
+clause c=2 lits=0-,1+,2-
+clause c=3 lits=0-,1-,2+
+clause c=4 lits=2+,2+,2+
+vars 20
+form mu=0 monos=0.0,0.1,0.2,0.4,1.2
+form mu=1 monos=3.4
+form mu=2 monos=0.6,0.8,5.6
+form mu=3 monos=7.8
+form mu=4 monos=0.9,0.12,9.10
+form mu=5 monos=11.12
+form mu=6 monos=0.16,13.14
+form mu=7 monos=0.16,15.16
+form mu=8 monos=0.0,0.17,0.18,0.20,17.18
+form mu=9 monos=0.20,19.20
+form mu=10 monos=0.1,0.5
+form mu=11 monos=0.2,0.6
+form mu=12 monos=0.3,0.7
+form mu=13 monos=0.1,0.9
+form mu=14 monos=0.2,0.10
+form mu=15 monos=0.3,0.11
+form mu=16 monos=0.1,0.13
+form mu=17 monos=0.2,0.14
+form mu=18 monos=0.3,0.15
+form mu=19 monos=0.3,0.17
+form mu=20 monos=0.3,0.18
+form mu=21 monos=0.3,0.19
+assign x=00 sat=0 z=- back=-
+assign x=01 sat=0 z=- back=-
+assign x=10 sat=0 z=- back=-
+assign x=11 sat=1 z=11101110111011111110 back=11
+end
+circuit xor_nand inputs=2 out=3 gates=6:0:1;7:0:2
+clause c=0 lits=0+,1+,2-
+clause c=1 lits=0+,1-,2+
+clause c=2 lits=0-,1+,2+
+clause c=3 lits=0-,1-,2-
+clause c=4 lits=0+,2+,3+
+clause c=5 lits=0+,2-,3+
+clause c=6 lits=0-,2+,3+
+clause c=7 lits=0-,2-,3-
+clause c=8 lits=3+,3+,3+
+vars 36
+form mu=0 monos=0.0,0.1,0.2,0.4,1.2
+form mu=1 monos=3.4
+form mu=2 monos=0.6,0.8,5.6
+form mu=3 monos=0.8,7.8
+form mu=4 monos=0.9,0.12,9.10
+form mu=5 monos=0.12,11.12
+form mu=6 monos=0.16,13.14
+form mu=7 monos=15.16
+form mu=8 monos=0.0,0.17,0.18,0.20,17.18
+form mu=9 monos=0.20,19.20
+form mu=10 monos=0.22,0.24,21.22
+form mu=11 monos=0.24,23.24
+form mu=12 monos=0.25,0.28,25.26
+form mu=13 monos=0.28,27.28
+form mu=14 monos=0.32,29.30
+form mu=15 monos=31.32
+form mu=16 monos=0.0,0.33,0.34,0.36,33.34
+form mu=17 monos=0.36,35.36
+form mu=18 monos=0.1,0.5
+form mu=19 monos=0.2,0.6
+form mu=20 monos=0.3,0.7
+form mu=21 monos=0.1,0.9
+form mu=22 monos=0.2,0.10
+form mu=23 monos=0.3,0.11
+form mu=24 monos=0.1,0.13
+form mu=25 monos=0.2,0.14
+form mu=26 monos=0.3,0.15
+form mu=27 monos=0.1,0.17
+form mu=28 monos=0.3,0.18
+form mu=29 monos=0.1,0.21
+form mu=30 monos=0.3,0.22
+form mu=31 monos=0.19,0.23
+form mu=32 monos=0.1,0.25
+form mu=33 monos=0.3,0.26
+form mu=34 monos=0.19,0.27
+form mu=35 monos=0.1,0.29
+form mu=36 monos=0.3,0.30
+form mu=37 monos=0.19,0.31
+form mu=38 monos=0.19,0.33
+form mu=39 monos=0.19,0.34
+form mu=40 monos=0.19,0.35
+assign x=00 sat=1 z=000100000000000000110010001000101110 back=00
+assign x=01 sat=1 z=011001110110011001100111011001101110 back=01
+assign x=10 sat=0 z=- back=-
+assign x=11 sat=1 z=110011001100110110101010101110101110 back=11
+end
+circuit contra inputs=1 out=2 gates=3:0:0;8:0:1
+clause c=0 lits=0+,1+,0+
+clause c=1 lits=0-,1-,0-
+clause c=2 lits=0+,1+,2-
+clause c=3 lits=0+,1-,2-
+clause c=4 lits=0-,1+,2-
+clause c=5 lits=0-,1-,2+
+clause c=6 lits=2+,2+,2+
+vars 28
+form mu=0 monos=0.0,0.1,0.2,0.4,1.2
+form mu=1 monos=0.4,3.4
+form mu=2 monos=0.8,5.6
+form mu=3 monos=7.8
+form mu=4 monos=0.0,0.9,0.10,0.12,9.10
+form mu=5 monos=11.12
+form mu=6 monos=0.14,0.16,13.14
+form mu=7 monos=15.16
+form mu=8 monos=0.17,0.20,17.18
+form mu=9 monos=19.20
+form mu=10 monos=0.24,21.22
+form mu=11 monos=0.24,23.24
+form mu=12 monos=0.0,0.25,0.26,0.28,25.26
+form mu=13 monos=0.28,27.28
+form mu=14 monos=0.1,0.3
+form mu=15 monos=0.1,0.5
+form mu=16 monos=0.2,0.6
+form mu=17 monos=0.1,0.7
+form mu=18 monos=0.1,0.9
+form mu=19 monos=0.2,0.10
+form mu=20 monos=0.1,0.13
+form mu=21 monos=0.2,0.14
+form mu=22 monos=0.11,0.15
+form mu=23 monos=0.1,0.17
+form mu=24 monos=0.2,0.18
+form mu=25 monos=0.11,0.19
+form mu=26 monos=0.1,0.21
+form mu=27 monos=0.2,0.22
+form mu=28 monos=0.11,0.23
+form mu=29 monos=0.11,0.25
+form mu=30 monos=0.11,0.26
+form mu=31 monos=0.11,0.27
+assign x=0 sat=0 z=- back=-
+assign x=1 sat=0 z=- back=-
+end
+circuit and_same inputs=1 out=1 gates=8:0:0
+clause c=0 lits=0+,1-,0+
+clause c=1 lits=0-,1+,0-
+clause c=2 lits=1+,1+,1+
+vars 12
+form mu=0 monos=0.2,0.4,1.2
+form mu=1 monos=0.4,3.4
+form mu=2 monos=0.5,0.8,5.6
+form mu=3 monos=7.8
+form mu=4 monos=0.0,0.9,0.10,0.12,9.10
+form mu=5 monos=0.12,11.12
+form mu=6 monos=0.1,0.3
+form mu=7 monos=0.1,0.5
+form mu=8 monos=0.2,0.6
+form mu=9 monos=0.1,0.7
+form mu=10 monos=0.2,0.9
+form mu=11 monos=0.2,0.10
+form mu=12 monos=0.2,0.11
+assign x=0 sat=0 z=- back=-
+assign x=1 sat=1 z=111011101110 back=1
+end

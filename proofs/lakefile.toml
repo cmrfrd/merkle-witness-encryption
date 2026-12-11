@@ -1,0 +1,16 @@
+name = "merkle_we"
+version = "0.1.0"
+defaultTargets = ["MerkleWE"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.1"
+
+[[lean_lib]]
+name = "MerkleWE"

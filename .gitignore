@@ -1,0 +1,11 @@
+/target
+/proofs/.lake
+.DS_Store
+
+# Local only, never published:
+# - copies of the papers (linked from README.md instead);
+# - private working notes;
+# - the explainer video's production pipeline and renders.
+/*.pdf
+/notes/
+/videos/

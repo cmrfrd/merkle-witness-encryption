@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, tests, docs, examples)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo clippy --all-targets --features parallel -- -D warnings
+      - run: cargo test
+      - run: cargo test --features parallel
+      - run: cargo doc --no-deps --features parallel
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - name: Examples
+        run: |
+          for example in factoring syndrome_decoding one_bit_argument theorem_4_1 gap; do
+            cargo run --release --example "$example"
+          done
+
+  msrv:
+    name: MSRV (Rust 1.88)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.88"
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --all-features
+
+  lean:
+    name: Lean proofs and golden files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: proofs
+      - name: Golden files match the Lean exports
+        working-directory: proofs
+        run: |
+          lake env lean MerkleWE/Export.lean > golden/gadget.txt
+          lake env lean MerkleWE/ExportTheorem41.lean > golden/theorem41.txt
+          lake env lean MerkleWE/Lemma316/ExportParams.lean > golden/gap.txt
+          lake env lean MerkleWE/Lemma316/ExportLift.lean > golden/gap_lift.txt
+          lake env lean MerkleWE/Lemma316/ExportFrontEnd.lean > golden/gap_frontend.txt
+          git diff --exit-code -- golden/
